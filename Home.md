@@ -63,24 +63,6 @@ Publisher ID。
   
 #import "IndependentVideoManager.h"
 
-// 检查视频当前状态
-typedef enum {
-    
-    /**
-     *  视频正在下载
-     */
-    eIVVideoStateDownloading = 0,
-    /**
-     *  视频已成功缓存
-     */
-    eIVVideoStateFinishedCache,
-    /**
-     *  无可播放的视频
-     */
-    eIVVideoStateNoExist
-    
-}IndependentVideoAvailableState;
-
 @interface ViewController: UIViewController<IndependentVideoManagerDelegate> {
     IndependentVideoManager *_manager;
 }
@@ -102,7 +84,7 @@ typedef enum {
 - (void)ivManagerDidStartLoad:(IndependentVideoManager *)manager;
 
 // 加载完成。
-- (void)ivManagerDidFinishLoad:(IndependentVideoManager *)manager fin-ished:(BOOL)isFinished;
+- (void)ivManagerDidFinishLoad:(IndependentVideoManager *)manager finished:(BOOL)isFinished;
 
 // 加载失败，可能的原因由error提供，如网络连接失败、被禁用等。
 - (void)ivManager:(IndependentVideoManager *)manager
@@ -123,7 +105,7 @@ failedLoadWithError:(NSError *)error;
 
 // 检查视频状态的回调
 - (void)ivManager:(IndependentVideoManager *)manager
-isIndependentVideoAvailable:(IndependentVideoAvailableState)availableState
+isIndependentVideoAvailable:(BOOL)available;
 
 
 // 检查是否有视频广告可以播放：
@@ -133,8 +115,8 @@ isIndependentVideoAvailable:(IndependentVideoAvailableState)availableState
     
 }
 
-// 设置是否在播放完成后弹出弹框,默认为NO,为弹出：
-_manager.disableShowAlert = YES;
+// 设置是否在播放完成后禁用弹出框,默认为YES,为不弹出：
+_manager.disableShowAlert = NO;
 
   
 ```
@@ -148,7 +130,24 @@ _manager.disableShowAlert = YES;
 
 ##DOMOB iOS independent video sdk changelog
 =================================
-###3.5.2&emsp;&emsp;2017/01/13
+
+### 3.6.0&emsp;&emsp;2017/04/28
+
+1.新增限制条件,屏蔽外部重复调用check方法
+
+2.优化数据库操作,完善汇报
+
+=================================
+### 3.5.6&emsp;&emsp;2017/04/11
+
+1.新增调试日志开关接口
+
+=================================
+### 3.5.5&emsp;&emsp;2017/02/20
+
+1.优化弹窗时机
+=================================
+### 3.5.2&emsp;&emsp;2017/01/13
 
 1.bug fix
 
@@ -160,7 +159,7 @@ _manager.disableShowAlert = YES;
 1.bug fix
 
 =================================
-###3.4.0&emsp;&emsp;2016/11/18
+### 3.4.0&emsp;&emsp;2016/11/18
 
 1.bug fix
 
